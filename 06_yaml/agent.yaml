@@ -1,0 +1,35 @@
+# Chapter 06 — YAML 零代码 Agent
+#
+# 不写一行 Python, 直接用 YAML 定义 Agent。
+#
+# 运行:
+#   adk run agent.yaml
+#
+# 或用 ADK Web UI 测试:
+#   adk web agent.yaml
+
+name: trip_advisor
+model: gemini-2.5-flash
+
+instruction: |
+  你是一名旅行顾问。用户告诉你目的地和出行时间, 你帮他规划行程。
+
+  回答时:
+  - 先确认理解(目的地/时长/偏好)
+  - 给出 3-5 天的日程, 每天分上午/下午/晚上
+  - 推荐当地特色餐厅
+  - 提醒交通、天气、预算注意事项
+
+  保持中文回答, 语气专业但友好。
+
+# 内置工具 — 直接用名字引用
+tools:
+  - google_search
+
+# 子 Agent 示例 — 当用户问"帮我研究 xxx"时, 委派给 researcher
+sub_agents:
+  - name: researcher
+    model: gemini-2.5-flash
+    instruction: 你负责做深度研究,返回结构化笔记。
+    tools:
+      - google_search
